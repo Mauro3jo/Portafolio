@@ -1,0 +1,18 @@
+# Only the portfolio homepage has a negotiated Markdown representation.
+# Keep all real static assets and the server's normal 404 handling intact.
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_URI} ^/$
+  RewriteCond %{HTTP:Accept} "(^|,)[[:space:]]*text/markdown([[:space:]]*[,;]|$)" [NC]
+  RewriteCond %{HTTP:Accept} "!(^|,)[[:space:]]*text/markdown[^,]*;[[:space:]]*q=0(\.0*)?([[:space:]]*[,;]|$)" [NC]
+  RewriteRule ^$ portfolio.md [END]
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html|portfolio\.md)$">
+    Header always merge Vary Accept
+    Header always set Link "<https://www.maurotrejoportafolio.com/llms.txt>; rel=\"alternate\"; type=\"text/plain\", <https://www.maurotrejoportafolio.com/portfolio.md>; rel=\"alternate\"; type=\"text/markdown\""
+  </FilesMatch>
+</IfModule>
