@@ -62,7 +62,9 @@ class DeploymentTest(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         for file in REQUIRED:
-            (self.root / file).write_bytes(file.encode())
+            target = self.root / file
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(file.encode())
         (self.root / "static").mkdir()
         (self.root / "static" / "bundle.js").write_bytes(b"script")
 
