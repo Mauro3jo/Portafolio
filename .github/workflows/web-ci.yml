@@ -36,6 +36,7 @@ jobs:
       - run: npm test -- --watchAll=false --runInBand
       - run: npm run build
       - run: npm run verify:ai
+      - run: python3 -m unittest discover -s scripts -p test_deploy_ftps.py
       - name: Save verified production build
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -51,7 +52,8 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'Mauro3jo/Portafolio'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions: {}
+    permissions:
+      contents: read
     environment:
       name: production
       url: https://www.maurotrejoportafolio.com/
@@ -59,73 +61,24 @@ jobs:
       group: portfolio-production
       cancel-in-progress: false
     steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: portfolio/scripts/deploy_ftps.py
+          sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: portfolio-build-${{ github.sha }}
           path: build
-      - name: Deploy verified files using encrypted SSH
-        shell: bash
+      - name: Deploy verified files with scoped explicit FTPS
         env:
-          HOSTINGER_SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
-          HOSTINGER_SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
-          HOSTINGER_SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
-          HOSTINGER_SSH_PRIVATE_KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
-          HOSTINGER_KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
-          HOSTINGER_DEPLOY_PATH: ${{ secrets.HOSTINGER_DEPLOY_PATH }}
+          HOSTINGER_FTPS_IP: ${{ secrets.HOSTINGER_FTPS_IP }}
+          HOSTINGER_FTPS_HOST: ${{ secrets.HOSTINGER_FTPS_HOST }}
+          HOSTINGER_FTPS_PORT: ${{ secrets.HOSTINGER_FTPS_PORT }}
+          HOSTINGER_FTPS_USER: ${{ secrets.HOSTINGER_FTPS_USER }}
+          HOSTINGER_FTPS_PASSWORD: ${{ secrets.HOSTINGER_FTPS_PASSWORD }}
           HOSTINGER_HTACCESS_BASELINE_SHA256: ${{ vars.HOSTINGER_HTACCESS_BASELINE_SHA256 }}
-        run: |
-          set -euo pipefail
-          for name in HOSTINGER_SSH_HOST HOSTINGER_SSH_PORT HOSTINGER_SSH_USER HOSTINGER_SSH_PRIVATE_KEY HOSTINGER_KNOWN_HOSTS HOSTINGER_DEPLOY_PATH; do
-            if [[ -z "${!name:-}" ]]; then
-              echo "::error::Missing production secret: $name"
-              exit 1
-            fi
-          done
-          # Reject arbitrary remote paths or shell metacharacters. The actual
-          # website-specific absolute path must be confirmed in hPanel.
-          [[ "$HOSTINGER_SSH_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]] || exit 1
-          [[ "$HOSTINGER_SSH_PORT" =~ ^[0-9]{1,5}$ ]] || exit 1
-          [[ "$HOSTINGER_SSH_USER" =~ ^[A-Za-z0-9_][A-Za-z0-9_-]*$ ]] || exit 1
-          [[ "$HOSTINGER_DEPLOY_PATH" =~ ^/home/[A-Za-z0-9_-]+/domains/maurotrejoportafolio\.com/public_html/?$ ]] || {
-            echo "::error::Confirm the absolute document root for this domain in hPanel"
-            exit 1
-          }
-          root="${HOSTINGER_DEPLOY_PATH%/}"
-          for file in index.html .htaccess robots.txt sitemap.xml llms.txt portfolio.md CV_mauro_trejo.pdf CV_mauro_trejo_en.pdf; do
-            test -s "build/$file"
-          done
-          test -d build/static
-          if find build -type l -print -quit | grep -q .; then
-            echo "::error::Unexpected symbolic link in production build"
-            exit 1
-          fi
-          ssh_dir="$(mktemp -d)"
-          trap 'rm -rf -- "$ssh_dir"' EXIT
-          umask 077
-          printf '%s\n' "$HOSTINGER_SSH_PRIVATE_KEY" > "$ssh_dir/key"
-          printf '%s\n' "$HOSTINGER_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
-          chmod 600 "$ssh_dir/key" "$ssh_dir/known_hosts"
-          lookup="[$HOSTINGER_SSH_HOST]:$HOSTINGER_SSH_PORT"
-          if [[ "$HOSTINGER_SSH_PORT" == 22 ]]; then lookup="$HOSTINGER_SSH_HOST"; fi
-          ssh-keygen -F "$lookup" -f "$ssh_dir/known_hosts" > /dev/null || {
-            echo "::error::Pinned host key does not match configured SSH endpoint"
-            exit 1
-          }
-          ssh_opts=(-p "$HOSTINGER_SSH_PORT" -i "$ssh_dir/key" -o "UserKnownHostsFile=$ssh_dir/known_hosts" -o StrictHostKeyChecking=yes -o GlobalKnownHostsFile=/dev/null -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15)
-          target="$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST"
-          ssh "${ssh_opts[@]}" "$target" "test -d '$root' && test -w '$root' && command -v rsync >/dev/null"
-          # Protect server-owned rules: never overwrite an unknown .htaccess.
-          current="$(ssh "${ssh_opts[@]}" "$target" "if test -f '$root/.htaccess'; then sha256sum '$root/.htaccess' | cut -d ' ' -f 1; else printf absent; fi")"
-          desired="$(sha256sum build/.htaccess | cut -d ' ' -f 1)"
-          if [[ "$current" != absent && "$current" != "$desired" && "$current" != "${HOSTINGER_HTACCESS_BASELINE_SHA256:-}" ]]; then
-            echo "::error::Production .htaccess differs; inspect existing rules and approve its reviewed SHA256 before deploy"
-            exit 1
-          fi
-          export RSYNC_RSH="ssh -p $HOSTINGER_SSH_PORT -i $ssh_dir/key -o UserKnownHostsFile=$ssh_dir/known_hosts -o StrictHostKeyChecking=yes -o GlobalKnownHostsFile=/dev/null -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15"
-          # Upload hashed assets and metadata before index.html; never delete
-          # files managed outside this repository or deploy source files.
-          rsync -rt --delay-updates --omit-dir-times --exclude='/index.html' build/ "$target:$root/"
-          rsync -t --delay-updates build/index.html "$target:$root/index.html"
+        run: python3 portfolio/scripts/deploy_ftps.py build
 
       - name: Verify public deployment
         shell: bash
