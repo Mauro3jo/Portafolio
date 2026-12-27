@@ -27,7 +27,7 @@ PDF_BLACK = (20 / 255, 25 / 255, 30 / 255)
 DATA = {
     "es": {
         "file": "CV_mauro_trejo",
-        "role": "Senior Full Stack Developer | Mobile, Web & Backend",
+        "role": "Senior Full Stack Developer | React Native, React, .NET/C#",
         "summary_title": "PERFIL PROFESIONAL",
         "summary": (
             "Desarrollador Full Stack con más de 6 años construyendo productos web, mobile y backend para pagos, "
@@ -51,7 +51,7 @@ DATA = {
                 "date": "Ago 2025 - Jul 2026",
                 "bullets": [
                     "Desarrollo full stack de aplicaciones web, mobile y backend para la operación regional de DIRECTV LATAM.",
-                    "Microservicios .NET, APIs e integraciones para órdenes de servicio, técnicos, disponibilidad y configuración operativa; interfaces React + TypeScript y funcionalidades mobile.",
+                    "Microservicios .NET, APIs e integraciones para órdenes de servicio, técnicos, disponibilidad y configuración operativa en seis países; interfaces React + TypeScript y funcionalidades mobile.",
                     "Procesos batch multipaís y herramientas internas para automatizar validaciones y soporte; participación en MiDIRECTV, Optimus y DGO.",
                 ],
             },
@@ -86,16 +86,16 @@ DATA = {
         ],
         "skills_title": "TECNOLOGÍAS",
         "skills": [
-            ("Backend", ".NET / ASP.NET Core, C#, Laravel, APIs REST, microservicios, Entity Framework"),
+            ("Backend", ".NET / ASP.NET Core, C#, PHP, Laravel, APIs REST, microservicios, Entity Framework"),
             ("Frontend & Mobile", "React, React Native, TypeScript, JavaScript, Expo, HTML, CSS"),
-            ("Datos & Cloud", "SQL Server, MySQL, Oracle, Azure, AWS, Firebase, Docker, CI/CD"),
+            ("Datos & Cloud", "SQL Server, MySQL, Oracle, Azure, AWS, Firebase, Docker, Git, CI/CD"),
         ],
         "education_title": "EDUCACIÓN",
         "education": "Técnico Universitario en Programación · Universidad Tecnológica Nacional (UTN) · 2018 - 2021",
     },
     "en": {
         "file": "CV_mauro_trejo_en",
-        "role": "Senior Full Stack Developer | Mobile, Web & Backend",
+        "role": "Senior Full Stack Developer | React Native, React, .NET/C#",
         "summary_title": "PROFESSIONAL PROFILE",
         "summary": (
             "Full Stack Developer with 6+ years building web, mobile and backend products for payments, telecommunications, "
@@ -119,7 +119,7 @@ DATA = {
                 "date": "Aug 2025 - Jul 2026",
                 "bullets": [
                     "Full stack development of web, mobile and backend applications supporting DIRECTV LATAM's regional operations.",
-                    ".NET microservices, APIs and integrations for service orders, technicians, availability and operational configuration; React + TypeScript interfaces and mobile functionality.",
+                    ".NET microservices, APIs and integrations for service orders, technicians, availability and operational configuration across six countries; React + TypeScript interfaces and mobile functionality.",
                     "Multi-country batch processes and internal tools for automated validations and support; contributions to MiDIRECTV, Optimus and DGO.",
                 ],
             },
@@ -154,9 +154,9 @@ DATA = {
         ],
         "skills_title": "TECHNOLOGIES",
         "skills": [
-            ("Backend", ".NET / ASP.NET Core, C#, Laravel, REST APIs, microservices, Entity Framework"),
+            ("Backend", ".NET / ASP.NET Core, C#, PHP, Laravel, REST APIs, microservices, Entity Framework"),
             ("Frontend & Mobile", "React, React Native, TypeScript, JavaScript, Expo, HTML, CSS"),
-            ("Data & Cloud", "SQL Server, MySQL, Oracle, Azure, AWS, Firebase, Docker, CI/CD"),
+            ("Data & Cloud", "SQL Server, MySQL, Oracle, Azure, AWS, Firebase, Docker, Git, CI/CD"),
         ],
         "education_title": "EDUCATION",
         "education": "University Programming Technician · Universidad Tecnológica Nacional (UTN) · 2018 - 2021",
@@ -258,9 +258,11 @@ def build(language):
     contact = doc.add_paragraph()
     contact.paragraph_format.space_after = Pt(3)
     set_font(contact.add_run("Tucumán, Argentina  |  +54 381 476-7206  |  maurocrsiete@gmail.com  |  "), size=8.2, color=MUTED)
-    add_hyperlink(contact, "LinkedIn", "https://www.linkedin.com/in/mauro-trejo-98968b1ab/")
+    add_hyperlink(contact, "linkedin.com/in/mauro-trejo-98968b1ab", "https://www.linkedin.com/in/mauro-trejo-98968b1ab/")
     set_font(contact.add_run("  |  "), size=8.2, color=MUTED)
-    add_hyperlink(contact, "Portfolio", "https://www.maurotrejoportafolio.com/")
+    add_hyperlink(contact, "github.com/Mauro3jo", "https://github.com/Mauro3jo")
+    set_font(contact.add_run("  |  "), size=8.2, color=MUTED)
+    add_hyperlink(contact, "maurotrejoportafolio.com", "https://www.maurotrejoportafolio.com/")
 
     add_section_heading(doc, data["summary_title"])
     summary = doc.add_paragraph()
@@ -293,6 +295,9 @@ def build(language):
     education = doc.add_paragraph()
     education.paragraph_format.space_after = Pt(0)
     set_font(education.add_run(data["education"]), size=8.4)
+
+    add_section_heading(doc, "IDIOMAS" if language == "es" else "LANGUAGES")
+    set_font(doc.add_paragraph().add_run("Español: nativo | Inglés: B1" if language == "es" else "Spanish: native | English: B1"), size=8.4)
 
     footer = section.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -344,35 +349,40 @@ def build_pdf(language):
         return current_y
 
     # Keep the original monochrome visual language: large name, italic role,
-    # compact icon/contact rail and thin section rules.
-    line("Mauro Nicolas Trejo", left + 1.2, y + 1.2, 27, "hebo", (0.72, 0.72, 0.72))
+    # plain-text contact rail and thin section rules.
     line("Mauro Nicolas Trejo", left, y, 27, "hebo", dark)
     y += 18
-    subtitle = "Programador Full Stack" if language == "es" else "Full Stack Developer"
+    subtitle = data["role"]
     line(subtitle, left, y, 10.5, "heit", gray)
     y += 26
 
     contacts = [
-        ("@", "maurocrsiete@gmail.com", "mailto:maurocrsiete@gmail.com"),
-        ("T", "+54 381 4767206", "https://wa.me/543814767206"),
-        ("P", "Tucumán, Argentina", None),
-        ("in", "Mauro Trejo", "https://www.linkedin.com/in/mauro-trejo-98968b1ab/"),
-        ("Pf", "maurotrejoportafolio.com", "https://www.maurotrejoportafolio.com/"),
+        ("", "maurocrsiete@gmail.com", "mailto:maurocrsiete@gmail.com"),
+        ("", "+54 381 4767206", "https://wa.me/543814767206"),
+        ("", "Tucumán, Argentina", None),
     ]
     x = left
     for icon, text_value, uri in contacts:
-        box_w = 11 if len(icon) == 1 else 14
-        page.draw_rect(fitz.Rect(x, y - 9, x + box_w, y + 1), color=gray, fill=gray, width=0.5)
-        line(icon, x + 2, y - 1.5, 5.5, "hebo", (1, 1, 1))
-        text_x = x + box_w + 6
+        text_x = x
         line(text_value, text_x, y, 7.5, "heit", gray)
         text_w = fitz.get_text_length(text_value, fontname="heit", fontsize=7.5)
         if uri:
             page.insert_link({"kind": fitz.LINK_URI, "from": fitz.Rect(text_x, y - 9, text_x + text_w, y + 2), "uri": uri})
         x = text_x + text_w + 16
 
-    y = section(data["summary_title"], y + 11)
-    y = paragraph(data["summary"], y, size=7.55, leading=8.7)
+    y += 12
+    x = left
+    for label, uri in [
+        ("linkedin.com/in/mauro-trejo-98968b1ab", "https://www.linkedin.com/in/mauro-trejo-98968b1ab/"),
+        ("github.com/Mauro3jo", "https://github.com/Mauro3jo"),
+        ("maurotrejoportafolio.com", "https://www.maurotrejoportafolio.com/"),
+    ]:
+        line(label, x, y, 7.5, "helv", gray)
+        width = fitz.get_text_length(label, fontname="helv", fontsize=7.5)
+        page.insert_link({"kind": fitz.LINK_URI, "from": fitz.Rect(x, y-9, x+width, y+2), "uri": uri})
+        x += width + 16
+    y = section(data["summary_title"], y + 4)
+    y = paragraph(data["summary"], y, size=9.2, leading=11.4)
     y = section(data["experience_title"], y + 3)
     for job in data["jobs"]:
         line(job["role"] + ".", left + 2, y, 9.8, "hebo", gray)
@@ -380,35 +390,20 @@ def build_pdf(language):
         line(f"{job['company']} | {job['date']}", left + 2, y, 8.6, "heit", gray)
         y += 10
         for bullet in job["bullets"]:
-            line("•", left + 5, y, 6.8, "helv", gray)
-            y = paragraph(bullet, y, size=7.25, width=right - left - 20, leading=8.1, x=left + 16)
+            y = paragraph("- " + bullet, y, size=9.1, width=right - left - 10, leading=11.1, x=left + 5)
         y += 3
 
     y = section(data["skills_title"], y - 3)
     for label, value in data["skills"]:
-        line(f"{label}:", left + 2, y, 7.4, "hebo", gray)
-        value_x = left + 2 + fitz.get_text_length(f"{label}: ", fontname="hebo", fontsize=7.4)
-        y = paragraph(value, y, size=7.35, leading=8.25, x=value_x, width=right - value_x)
+        line(f"{label}:", left + 2, y, 9.0, "hebo", gray)
+        value_x = left + 2 + fitz.get_text_length(f"{label}: ", fontname="hebo", fontsize=9.0)
+        y = paragraph(value, y, size=9.0, leading=11.0, x=value_x, width=right - value_x)
 
     y = section(data["education_title"], y)
-    y = paragraph(data["education"], y, size=7.55, leading=8.6, x=left + 2)
+    y = paragraph(data["education"], y, size=9.1, leading=11.0, x=left + 2)
 
-    soft_title = "HABILIDADES INTERPERSONALES" if language == "es" else "SOFT SKILLS"
-    soft = (
-        ["Capacidad de análisis y resolución de problemas", "Trabajo colaborativo en equipos técnicos", "Comprensión de necesidades del cliente", "Organización y planificación del desarrollo"]
-        if language == "es"
-        else ["Analytical thinking and problem-solving", "Teamwork and collaboration in technical environments", "Understanding of client requirements", "Organization and development planning"]
-    )
-    y = section(soft_title, y + 1)
-    col_w = (right - left) / 2
-    for index, item in enumerate(soft):
-        col = index % 2
-        row = index // 2
-        item_x = left + 7 + col * col_w
-        item_y = y + row * 11
-        line("•", item_x, item_y, 6.8, "helv", gray)
-        paragraph(item, item_y, size=7.25, leading=8.2, x=item_x + 10, width=col_w - 18)
-    y += 22
+    y = section("IDIOMAS" if language == "es" else "LANGUAGES", y + 1)
+    y = paragraph("Español: nativo | Inglés: B1" if language == "es" else "Spanish: native | English: B1", y, size=9.1, leading=11.0, x=left + 2)
 
     if y > 827:
         raise RuntimeError(f"CV content overflow for {language}: y={y}")
