@@ -35,7 +35,12 @@ const file = path.join(root, "build", "index.html");
 const original = fs.readFileSync(file, "utf8");
 const placeholder = '<div id="root"></div>';
 if (!original.includes(placeholder)) throw new Error("Missing empty React root");
-fs.writeFileSync(file, original.replace(placeholder, '<div id="root">' + html + '</div>'));
+let rendered = original.replace(placeholder, '<div id="root">' + html + '</div>');
+const release = process.env.GITHUB_SHA;
+if (release && /^[0-9a-f]{40}$/.test(release)) {
+  rendered = rendered.replace("</head>", '<meta name="portfolio-release" content="' + release + '"></head>');
+}
+fs.writeFileSync(file, rendered);
 console.log("Prerendered public experience, education, skills and projects in build/index.html");
 
 // Public Markdown resource intentionally mirrors the actual data, not fabricated claims.
