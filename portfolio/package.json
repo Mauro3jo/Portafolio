@@ -20,7 +20,7 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "postbuild": "node scripts/prerender.cjs",
+    "postbuild": "node scripts/prerender.cjs && node scripts/build-mcp.cjs",
     "verify:ai": "node scripts/verify-ai.cjs"
   },
   "eslintConfig": {
