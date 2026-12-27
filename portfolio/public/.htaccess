@@ -1,18 +1,36 @@
-# Only the portfolio homepage has a negotiated Markdown representation.
-# Keep all real static assets and the server's normal 404 handling intact.
+# Public MCP endpoint and actual discovery resources. Only the homepage has
+# negotiated Markdown. No catch-all rewrite: missing URLs keep a real 404.
 <IfModule mod_mime.c>
   AddType text/markdown .md
+  AddType application/json .json
 </IfModule>
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteRule ^mcp$ mcp.php [END]
+  RewriteRule ^mcp/server-card$ .well-known/mcp/modern-server-card.json [END]
   RewriteCond %{REQUEST_URI} ^/$
   RewriteCond %{HTTP:Accept} "(^|,)[[:space:]]*text/markdown([[:space:]]*[,;]|$)" [NC]
   RewriteCond %{HTTP:Accept} "!(^|,)[[:space:]]*text/markdown[^,]*;[[:space:]]*q=0(\.0*)?([[:space:]]*[,;]|$)" [NC]
   RewriteRule ^$ portfolio.md [END]
 </IfModule>
+<Files "modern-server-card.json">
+  ForceType application/mcp-server-card+json
+</Files>
+<Files "ai-catalog.json">
+  ForceType application/ai-catalog+json
+</Files>
 <IfModule mod_headers.c>
   <FilesMatch "^(index\.html|portfolio\.md)$">
     Header always merge Vary Accept
-    Header always set Link "<https://www.maurotrejoportafolio.com/llms.txt>; rel=\"alternate\"; type=\"text/plain\", <https://www.maurotrejoportafolio.com/portfolio.md>; rel=\"alternate\"; type=\"text/markdown\""
+    Header always set Link '<https://www.maurotrejoportafolio.com/llms.txt>; rel=alternate; type="text/plain", <https://www.maurotrejoportafolio.com/portfolio.md>; rel=alternate; type="text/markdown"'
+  </FilesMatch>
+  # These discovery files contain public metadata only. The MCP endpoint
+  # itself validates Origin and does not grant wildcard access.
+  <FilesMatch "^(server-card\.json|modern-server-card\.json|ai-catalog\.json)$">
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, HEAD, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Accept"
+    Header always set Cache-Control "public, max-age=3600"
+    Header always set X-Content-Type-Options "nosniff"
   </FilesMatch>
 </IfModule>
