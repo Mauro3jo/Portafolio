@@ -27,8 +27,11 @@ const person=graph.find(x=>x["@type"]==="Person");
 const website=graph.find(x=>x["@type"]==="WebSite");
 assert.ok(person&&website);
 assert.equal(website.publisher["@id"],person["@id"]);
-assert.ok(person.sameAs.includes("https://github.com/Mauro3jo"));
-assert.ok(person.sameAs.includes("https://www.linkedin.com/in/mauro-trejo-98968b1ab/"));
+assert.ok(Array.isArray(person.sameAs), "sameAs must be an array");
+assert.deepEqual(person.sameAs, [
+  "https://github.com/Mauro3jo",
+  "https://www.linkedin.com/in/mauro-trejo-98968b1ab/"
+], "Only the verified exact public-profile URLs are allowed");
 assert.match(robots,/Content-Signal: search=yes, ai-train=no/);
 assert.match(robots,/Sitemap: https:\/\/www\.maurotrejoportafolio\.com\/sitemap\.xml/);
 assert.match(sitemap,/<loc>https:\/\/www\.maurotrejoportafolio\.com\/<\/loc>/);
