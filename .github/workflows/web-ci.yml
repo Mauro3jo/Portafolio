@@ -37,6 +37,8 @@ jobs:
       - run: npm run build
       - run: npm run verify:ai
       - run: python3 -m unittest discover -s scripts -p test_deploy_ftps.py
+      - run: php -l public/mcp.php
+      - run: python3 scripts/test_mcp_http.py
       - name: Save verified production build
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -85,10 +87,17 @@ jobs:
         run: |
           set -euo pipefail
           base=https://www.maurotrejoportafolio.com
-          for path in /robots.txt /sitemap.xml /llms.txt /portfolio.md /CV_mauro_trejo.pdf /CV_mauro_trejo_en.pdf; do
+          for path in /robots.txt /sitemap.xml /llms.txt /portfolio.md /CV_mauro_trejo.pdf /CV_mauro_trejo_en.pdf /about/ /contact/ /privacy/ /terms/ /mcp-info/ /.well-known/mcp/server-card.json /mcp/server-card /.well-known/ai-catalog.json; do
             curl --fail --silent --show-error --location --max-time 30 "$base$path" -o /dev/null
           done
           curl --fail --silent --show-error --location --max-time 30 "$base/?release=${GITHUB_SHA}" -o /tmp/portfolio-deployed-index.html
           grep -q 'PinApp' /tmp/portfolio-deployed-index.html
           grep -q 'application/ld+json' /tmp/portfolio-deployed-index.html
           grep -Fq "content=\"$GITHUB_SHA\"" /tmp/portfolio-deployed-index.html
+          # Exercise the actual public read-only MCP server after deployment.
+          curl --fail --silent --show-error --max-time 30 "$base/mcp" -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"portfolio-ci","version":"1.0"}}}' | jq -e '.result.serverInfo.name == "com.maurotrejoportafolio/portfolio" and .result.protocolVersion == "2025-11-25"'
+          status="$(curl --fail --silent --show-error --max-time 30 "$base/mcp" -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-11-25' --data '{"jsonrpc":"2.0","method":"notifications/initialized"}' -o /dev/null -w '%{http_code}')"
+          test "$status" = 202
+          curl --fail --silent --show-error --max-time 30 "$base/mcp" -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-11-25' --data '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | jq -e '.result.tools | length == 5'
+          curl --fail --silent --show-error --max-time 30 "$base/mcp" -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-11-25' --data '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_profile","arguments":{"language":"es"}}}' | jq -e '.result.content[0].text | fromjson | .name == "Mauro Nicolás Trejo"'
+          test "$(curl --silent --show-error --max-time 30 -o /dev/null -w '%{http_code}' "$base/__portfolio-ci-404")" = 404

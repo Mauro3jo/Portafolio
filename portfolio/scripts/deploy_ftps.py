@@ -13,6 +13,10 @@ import uuid
 REQUIRED = (
     "index.html", ".htaccess", "robots.txt", "sitemap.xml", "llms.txt",
     "portfolio.md", "CV_mauro_trejo.pdf", "CV_mauro_trejo_en.pdf",
+    "mcp.php", "data/mcp-public.json", ".well-known/mcp/server-card.json",
+    ".well-known/mcp/modern-server-card.json", ".well-known/ai-catalog.json",
+    "about/index.html", "contact/index.html", "privacy/index.html",
+    "terms/index.html", "mcp-info/index.html", "portfolio-pages.css",
 )
 SEGMENT = re.compile(r"^[A-Za-z0-9._-]+$")
 
