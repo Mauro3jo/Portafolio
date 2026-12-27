@@ -4,6 +4,9 @@ const path = require("node:path");
 const dir = path.resolve(__dirname,"../build");
 const read = name => fs.readFileSync(path.join(dir,name),"utf8");
 const html = read("index.html");
+if (process.env.GITHUB_SHA && /^[0-9a-f]{40}$/.test(process.env.GITHUB_SHA)) {
+  assert.ok(html.includes('name="portfolio-release" content="' + process.env.GITHUB_SHA + '"'), "Release SHA marker");
+}
 const robots = read("robots.txt");
 const sitemap = read("sitemap.xml");
 const markdown = read("portfolio.md");
