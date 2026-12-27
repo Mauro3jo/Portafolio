@@ -1,0 +1,15 @@
+# Mauro Trejo
+
+> Portfolio profesional de Mauro Nicolás Trejo, Senior Full Stack Developer en Tucumán, Argentina, con experiencia en React Native, React, .NET/C#, APIs REST, SQL Server y PHP/Laravel.
+
+## Perfil profesional
+
+- [Portfolio](https://www.maurotrejoportafolio.com/): experiencia, tecnologías, formación y proyectos.
+- [Versión Markdown del perfil](https://www.maurotrejoportafolio.com/portfolio.md): contenido profesional generado desde los mismos datos del portfolio.
+- [CV español](https://www.maurotrejoportafolio.com/CV_mauro_trejo.pdf): experiencia y tecnologías.
+- [CV inglés](https://www.maurotrejoportafolio.com/CV_mauro_trejo_en.pdf): versión en inglés.
+
+## Enlaces profesionales
+
+- [GitHub](https://github.com/Mauro3jo): perfil público.
+- [LinkedIn](https://www.linkedin.com/in/mauro-trejo-98968b1ab/): perfil profesional.

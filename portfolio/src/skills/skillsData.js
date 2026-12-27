@@ -9,6 +9,7 @@ const skills = {
   solid: [
     "TypeScript",
     "JavaScript",
+    "PHP",
     "Laravel",
     "MySQL",
     "REST APIs",
