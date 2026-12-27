@@ -8,33 +8,128 @@
     <link rel="alternate" type="text/markdown" href="/portfolio.md" title="Perfil profesional en Markdown" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Información para agentes" />
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Person",
-          "@id": "https://www.maurotrejoportafolio.com/#person",
-          "name": "Mauro Nicolás Trejo",
-          "jobTitle": "Senior Full Stack Developer",
-          "url": "https://www.maurotrejoportafolio.com/",
-          "email": "mailto:maurocrsiete@gmail.com",
-          "telephone": "+54 381 4767206",
-          "sameAs": [
-            "https://github.com/Mauro3jo",
-            "https://www.linkedin.com/in/mauro-trejo-98968b1ab/"
-          ],
-          "knowsAbout": ["React Native", "React", ".NET", "C#", "PHP", "Laravel", "SQL Server", "REST APIs"]
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://www.maurotrejoportafolio.com/#website",
-          "name": "Mauro Trejo — Portfolio",
-          "url": "https://www.maurotrejoportafolio.com/",
-          "inLanguage": ["es", "en"],
-          "publisher": {"@id": "https://www.maurotrejoportafolio.com/#person"}
-        }
+      "@type": "Person",
+      "@id": "https://www.maurotrejoportafolio.com/#person",
+      "name": "Mauro Nicolás Trejo",
+      "jobTitle": "Senior Full Stack Developer",
+      "url": "https://www.maurotrejoportafolio.com/",
+      "email": "mailto:maurocrsiete@gmail.com",
+      "telephone": "+54 381 4767206",
+      "sameAs": [
+        "https://github.com/Mauro3jo",
+        "https://www.linkedin.com/in/mauro-trejo-98968b1ab/"
+      ],
+      "knowsAbout": [
+        "React Native",
+        "React",
+        ".NET",
+        "C#",
+        "PHP",
+        "Laravel",
+        "SQL Server",
+        "REST APIs"
+      ],
+      "worksFor": {
+        "@id": "https://www.maurotrejoportafolio.com/#practice"
+      },
+      "description": "Desarrollador Full Stack y profesional independiente especializado en productos web, mobile y backend.",
+      "mainEntityOfPage": {
+        "@id": "https://www.maurotrejoportafolio.com/#profile"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.maurotrejoportafolio.com/#website",
+      "name": "Mauro Trejo — Portfolio",
+      "url": "https://www.maurotrejoportafolio.com/",
+      "inLanguage": [
+        "es",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://www.maurotrejoportafolio.com/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.maurotrejoportafolio.com/#practice",
+      "name": "Mauro Trejo - Desarrollo de software independiente",
+      "description": "Actividad profesional individual de desarrollo de software web, mobile y backend de Mauro Nicolás Trejo, ejercida de forma independiente desde febrero de 2020.",
+      "url": "https://www.maurotrejoportafolio.com/about/",
+      "sameAs": ["https://www.maurotrejoportafolio.com/"],
+      "logo": "https://www.maurotrejoportafolio.com/favicon.png",
+      "image": "https://www.maurotrejoportafolio.com/og-image.png",
+      "founder": {
+        "@id": "https://www.maurotrejoportafolio.com/#person"
+      },
+      "email": "maurocrsiete@gmail.com",
+      "telephone": "+54 381 4767206",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Consultas profesionales",
+        "email": "maurocrsiete@gmail.com",
+        "telephone": "+54 381 4767206",
+        "url": "https://www.maurotrejoportafolio.com/contact/"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://www.maurotrejoportafolio.com/#profile",
+      "url": "https://www.maurotrejoportafolio.com/",
+      "name": "Mauro Trejo - Portfolio profesional",
+      "mainEntity": {
+        "@id": "https://www.maurotrejoportafolio.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.maurotrejoportafolio.com/#website"
+      },
+      "about": {
+        "@id": "https://www.maurotrejoportafolio.com/#practice"
+      },
+      "inLanguage": [
+        "es",
+        "en"
       ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.maurotrejoportafolio.com/about/#web-development",
+      "name": "Desarrollo web",
+      "serviceType": "Desarrollo web",
+      "description": "Interfaces, sitios web, paneles y sistemas de gestión con React.",
+      "provider": {
+        "@id": "https://www.maurotrejoportafolio.com/#practice"
+      },
+      "url": "https://www.maurotrejoportafolio.com/about/#servicios"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.maurotrejoportafolio.com/about/#mobile-development",
+      "name": "Desarrollo mobile",
+      "serviceType": "Desarrollo mobile",
+      "description": "Aplicaciones multiplataforma con React Native.",
+      "provider": {
+        "@id": "https://www.maurotrejoportafolio.com/#practice"
+      },
+      "url": "https://www.maurotrejoportafolio.com/about/#servicios"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.maurotrejoportafolio.com/about/#backend-development",
+      "name": "Backend e integraciones",
+      "serviceType": "Backend e integraciones",
+      "description": "APIs REST, bases de datos e integraciones con .NET/C# o PHP/Laravel.",
+      "provider": {
+        "@id": "https://www.maurotrejoportafolio.com/#practice"
+      },
+      "url": "https://www.maurotrejoportafolio.com/about/#servicios"
     }
+  ]
+}
     </script>
     <meta name="theme-color" content="#080E1A" />
     <meta

@@ -11,6 +11,14 @@ const contactCopy = {
     email: "Enviar email",
     linkedin: "LinkedIn",
     github: "Ver mi GitHub",
+    siteLinksLabel: "Información del sitio",
+    siteLinks: [
+      ["/about/", "Sobre mí"],
+      ["/contact/", "Contacto"],
+      ["/privacy/", "Privacidad y cookies"],
+      ["/terms/", "Términos de uso"],
+      ["/mcp-info/", "MCP"],
+    ],
     footer: "Mauro Trejo · Senior Full Stack Developer · Argentina",
   },
   en: {
@@ -22,6 +30,14 @@ const contactCopy = {
     email: "Send email",
     linkedin: "LinkedIn",
     github: "View my GitHub",
+    siteLinksLabel: "Site information",
+    siteLinks: [
+      ["/about/#english", "About"],
+      ["/contact/#english", "Contact"],
+      ["/privacy/#english", "Privacy and cookies"],
+      ["/terms/#english", "Terms of use"],
+      ["/mcp-info/", "MCP"],
+    ],
     footer: "Mauro Trejo · Senior Full Stack Developer · Argentina",
   },
 };
@@ -63,6 +79,11 @@ const Contact = ({ language = "es" }) => {
           {copy.github}
         </a>
       </div>
+      <nav className="contact__site-links" aria-label={copy.siteLinksLabel}>
+        {copy.siteLinks.map(([href, label]) => (
+          <a key={href} href={href}>{label}</a>
+        ))}
+      </nav>
       <p className="contact__footer">{copy.footer}</p>
     </div>
   );
