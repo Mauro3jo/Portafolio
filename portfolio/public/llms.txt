@@ -13,3 +13,11 @@
 
 - [GitHub](https://github.com/Mauro3jo): perfil público.
 - [LinkedIn](https://www.linkedin.com/in/mauro-trejo-98968b1ab/): perfil profesional.
+
+## Información del sitio
+
+- [Sobre mí](https://www.maurotrejoportafolio.com/about/): perfil y áreas de desarrollo independiente.
+- [Contacto](https://www.maurotrejoportafolio.com/contact/): canales públicos de contacto profesional.
+- [Privacidad y cookies](https://www.maurotrejoportafolio.com/privacy/): información sobre preferencias, medición y enlaces externos.
+- [Términos de uso](https://www.maurotrejoportafolio.com/terms/): finalidad del portfolio y condiciones informativas.
+- [MCP](https://www.maurotrejoportafolio.com/mcp-info/): documentación del servidor de consulta pública del perfil.
