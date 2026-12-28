@@ -25,6 +25,8 @@ const graph=JSON.parse(match[1])["@graph"];
 for (const type of ["Person", "WebSite", "Organization", "ProfilePage", "Service"]) {
   assert.ok(graph.some(node => node["@type"] === type), "Missing structured entity: " + type);
 }
+const practice=graph.find(x=>x["@type"]==="Organization");
+assert.deepEqual(practice.address, { "@type": "PostalAddress", addressRegion: "Tucumán", addressCountry: "AR" }, "Only the already public regional location may appear in the practice address");
 const person=graph.find(x=>x["@type"]==="Person");
 const website=graph.find(x=>x["@type"]==="WebSite");
 assert.ok(person&&website);
