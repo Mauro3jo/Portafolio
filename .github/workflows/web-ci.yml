@@ -33,7 +33,8 @@ jobs:
           cache: npm
           cache-dependency-path: portfolio/package-lock.json
       - run: npm ci
-      - run: npm test -- --watchAll=false --runInBand
+      - run: npm run lint
+      - run: npm test
       - run: npm run build
       - run: npm run verify:ai
       - run: python3 -m unittest discover -s scripts -p test_deploy_ftps.py
