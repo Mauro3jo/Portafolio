@@ -12,65 +12,11 @@ function loadData(file) {
   vm.runInNewContext(source, sandbox, { filename: file, timeout: 1000 });
   return sandbox.module.exports;
 }
-const base = "https://www.maurotrejoportafolio.com";
-const versions = ["2025-11-25", "2025-06-18"];
-const identity = {
-  name: "com.maurotrejoportafolio/portfolio",
-  title: "Mauro Trejo Portfolio",
-  version: "1.0.0",
-  websiteUrl: base + "/"
-};
-const description = "Read-only access to the public professional profile, portfolio projects, skills, CV and contact links of Mauro Trejo.";
+const { base, versions, identity, description, tools, createPublicData } = require("../src/webmcp/publicPortfolio.mjs");
 const experience = loadData("src/experience/experienceData.js");
 const projectData = loadData("src/projects/projectsData.js");
 const skills = loadData("src/skills/skillsData.js");
-const langs = ["es", "en"];
-function bilingual(fn) {
-  return Object.fromEntries(langs.map(lang => [lang, fn(lang)]));
-}
-const tools = [
-  ["get_profile", "Retrieve the public professional profile and experience"],
-  ["list_projects", "List the projects described on the public portfolio"],
-  ["list_skills", "List the publicly documented technical skills"],
-  ["get_cv_links", "Return the public Spanish and English CV links"],
-  ["get_contact_links", "Return public contact and professional profile links; does not send messages"]
-].map(([name, title]) => ({
-  name, description: title,
-  inputSchema: {
-    type: "object",
-    properties: { language: { type: "string", enum: langs, default: "es" } },
-    additionalProperties: false
-  },
-  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-}));
-const publicData = {
-  serverInfo: identity,
-  tools,
-  data: {
-    profile: bilingual(lang => ({
-      name: "Mauro Nicolás Trejo",
-      role: "Senior Full Stack Developer",
-      location: "Tucumán, Argentina",
-      website: base + "/",
-      education: lang === "es" ? "Técnico Universitario en Programación, Universidad Tecnológica Nacional (UTN), 2018–2021." : "University Programming Technician, Universidad Tecnológica Nacional (UTN), 2018–2021.",
-      languages: { es: "native", en: "B1" },
-      experience: experience[lang].map(({role, company, client, period, description, stack}) => ({role, company, client, period, description, stack}))
-    })),
-    projects: bilingual(lang => projectData(lang).map(({title, description, stack, links = []}) => ({title, description, stack, links}))),
-    skills: bilingual(() => skills),
-    cv: bilingual(lang => ({
-      language: lang, pdf: base + (lang === "es" ? "/CV_mauro_trejo.pdf" : "/CV_mauro_trejo_en.pdf"),
-      versions: { es: base + "/CV_mauro_trejo.pdf", en: base + "/CV_mauro_trejo_en.pdf" }
-    })),
-    contact: bilingual(() => ({
-      website: base + "/", contactPage: base + "/contact/",
-      email: "mailto:maurocrsiete@gmail.com",
-      linkedIn: "https://www.linkedin.com/in/mauro-trejo-98968b1ab/",
-      github: "https://github.com/Mauro3jo",
-      whatsapp: "https://wa.me/543814767206"
-    }))
-  }
-};
+const publicData = createPublicData(experience, projectData, skills);
 const build = path.join(root, "build");
 function write(relativePath, data) {
   const file = path.join(build, relativePath);
