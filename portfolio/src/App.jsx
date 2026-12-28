@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
-import Nav from "./nav/Nav.js";
-import Hero from "./hero/Hero.js";
-import Experience from "./experience/Experience.js";
-import Education from "./education/Education.js";
-import Skills from "./skills/Skills.js";
-import Projects from "./projects/Projects.js";
-import Contact from "./contact/Contact.js";
+import Nav from "./nav/Nav.jsx";
+import Hero from "./hero/Hero.jsx";
+import Experience from "./experience/Experience.jsx";
+import Education from "./education/Education.jsx";
+import Skills from "./skills/Skills.jsx";
+import Projects from "./projects/Projects.jsx";
+import Contact from "./contact/Contact.jsx";
 import "./styles/app.css";
 import { getInitialLanguage, LANGUAGE_STORAGE_KEY } from "./i18n/language.js";
 import useScrollReveal from "./hooks/useScrollReveal.js";
